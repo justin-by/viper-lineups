@@ -1,30 +1,24 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
+import useInView from './useinview';
 
 interface IReveal {
     className?: string;
     delay?: number;
+    from?: 'below' | 'left' | 'right' | 'wipe';
 }
 
-// Fades its content in the first time it scrolls into view
-const Reveal: React.FunctionComponent<IReveal> = ({ className = '', delay = 0, children }) => {
+// Animates its content in the first time it scrolls into view
+const Reveal: React.FunctionComponent<IReveal> = ({ className = '', delay = 0, from = 'below', children }) => {
     const element = useRef<HTMLDivElement>(null);
-    const [visible, setVisible] = useState(!('IntersectionObserver' in window));
-
-    useEffect(() => {
-        if (visible || !element.current) return;
-        const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) setVisible(true);
-        }, { threshold: 0.15 });
-        observer.observe(element.current);
-        return () => observer.disconnect();
-    }, [visible]);
+    const visible = useInView(element);
 
     return (
-        <div
-            ref={element}
-            className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-            style={{ transitionDelay: `${delay}ms` }}>
-            {children}
+        <div ref={element} className={`reveal-area ${className}`}>
+            <div
+                className={`reveal reveal-${from} ${visible ? 'is-visible' : ''}`}
+                style={{ transitionDelay: `${delay}ms` }}>
+                {children}
+            </div>
         </div>
     );
 };

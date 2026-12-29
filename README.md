@@ -18,7 +18,11 @@ Upon selecting a map, the user is brought to a page where lineups associated wit
 
 ## Layout and Animation
 
-The site adjusts to any screen from phones to large monitors. On a phone, the maps move into a menu, the lineup list becomes a row that scrolls sideways, and tapping a reference image opens it full screen. Animations are turned off for anyone whose device is set to reduce motion.
+The site adjusts to any screen from phones to large monitors. On a phone, the maps move into a menu, the lineup list becomes a row that scrolls sideways, and tapping a reference image opens it full screen.
+
+The home page shows a clip of each of Viper's abilities, and a clip only plays while it is on screen. Titles, cards and images slide in on scroll, using small components written for this site (`slidetext`, `reveal` and `particles` in `src/components`).
+
+The Animations switch in the menu turns motion on or off and remembers the choice. It starts off for anyone whose device is set to reduce motion.
 
 Lineups are stored in `src/data/maps.ts`. Adding a map there also adds its page, menu link and home page card.
 
@@ -58,7 +62,5 @@ Thank you for reading!
 Design inspired by [Brandon Joe](https://brandonjoe.com/) and [Valorant's official website](https://playvalorant.com/en-us/).
 <br>
 Images used from [Dmitry Kiiash](https://dribbble.com/UnEpicKid) and [Valorant's Wiki page](https://valorant.fandom.com/wiki/VALORANT_Wiki).
-
-
-
-
+<br>
+Ability videos from [Viper's official page](https://playvalorant.com/en-us/agents/viper/). This is a fan project and isn't made or endorsed by Riot Games.

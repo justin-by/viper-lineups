@@ -55,24 +55,101 @@ button {
 
 .page {
     animation: page-in .45s ease-out;
+    overflow-x: clip;
+}
+
+/* Two panels sweep across the screen whenever a page opens */
+.page::before,
+.page::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background-color: var(--red);
+    transform: translateX(101%);
+    animation: sweep .75s cubic-bezier(.7, 0, .2, 1) backwards;
+    pointer-events: none;
+}
+
+.page::after {
+    background-color: var(--navy);
+    animation-delay: .09s;
 }
 
 .section-title {
     font-family: DrukWide, sans-serif;
-    font-size: clamp(1.4rem, 3.4vw, 2.6rem);
-    margin-bottom: clamp(20px, 3vw, 40px);
+    font-size: clamp(1.6rem, 4.6vw, 4.4rem);
+    font-weight: normal;
+    line-height: 1.15;
+    margin-bottom: clamp(32px, 5vw, 80px);
     text-transform: uppercase;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .reveal {
+    height: 100%;
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .7, .2, 1);
+    transition: opacity .7s ease-out, transform .8s cubic-bezier(.2, .7, .2, 1), clip-path 1s cubic-bezier(.7, 0, .2, 1);
+}
+
+.reveal-below { transform: translateY(44px); }
+.reveal-left { transform: translateX(-70px); }
+.reveal-right { transform: translateX(70px); }
+
+.reveal-wipe {
+    opacity: 1;
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
 }
 
 .reveal.is-visible {
     opacity: 1;
     transform: none;
+}
+
+.reveal-wipe.is-visible {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.slide-word {
+    display: inline-block;
+    overflow: hidden;
+    /* Room for the tops and bottoms of the letters */
+    padding: .06em 0;
+    margin: -.06em 0;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.slide-letter {
+    display: inline-block;
+    transform: translateY(115%) skewY(12deg);
+    transition: transform .85s cubic-bezier(.2, .8, .2, 1);
+}
+
+.slide-text.is-visible .slide-letter {
+    transform: none;
+}
+
+/* Leaves quickly so it can play again on the way back */
+.slide-text:not(.is-visible) .slide-letter {
+    transition-duration: .01s;
+    transition-delay: 0s !important;
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 @keyframes page-in {
@@ -83,15 +160,20 @@ button {
     from { opacity: 0; transform: translateY(24px); }
 }
 
-/* For people who ask their device for less motion */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+@keyframes sweep {
+    from { transform: translateX(0); }
+    to { transform: translateX(101%); }
+}
 
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-delay: 0s !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        transition-delay: 0s !important;
-    }
+/* Motion is off when the device asks for less of it, unless the switch in the menu says otherwise */
+[data-motion='off'] { scroll-behavior: auto; }
+
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
 }

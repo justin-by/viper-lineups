@@ -23,6 +23,7 @@
 .nav-links {
     display: flex;
     align-items: center;
+    flex: 1;
     height: 100%;
     margin-left: 12px;
 }
@@ -99,6 +100,43 @@
     padding-left: 28px;
 }
 
+.nav-motion {
+    margin-left: auto;
+    padding: 10px 0;
+    color: #a9b2ba;
+    font-size: .85rem;
+}
+
+.nav-motion:hover {
+    color: #fff;
+}
+
+.nav-motion span {
+    display: inline-block;
+    min-width: 2.6em;
+    margin-left: 6px;
+    padding: 3px 7px;
+    background-color: #39424a;
+    color: #fff;
+    text-align: center;
+}
+
+.nav-motion[aria-checked='true'] span {
+    background-color: var(--red);
+    color: #1b0407;
+}
+
+.nav-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
 .nav-toggle {
     display: none;
 }
@@ -168,6 +206,12 @@
 
     .nav-link::after {
         display: none;
+    }
+
+    .nav-motion {
+        display: block;
+        margin: 12px 0 0;
+        font-size: 1rem;
     }
 
     /* On phones the map list is always open inside the menu */

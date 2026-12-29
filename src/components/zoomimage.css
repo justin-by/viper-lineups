@@ -20,6 +20,30 @@
     transform: scale(1.05);
 }
 
+.step {
+    position: relative;
+}
+
+/* A green edge draws across the top while pointing at an image */
+.step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 4px;
+    background-color: var(--gas);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+    pointer-events: none;
+}
+
+.step:hover::before {
+    transform: none;
+}
+
 .step figcaption {
     display: flex;
     align-items: center;
@@ -27,7 +51,7 @@
     margin-top: 10px;
     font-family: GoodTimes, sans-serif;
     font-size: .85rem;
-    color: #55504a;
+    color: #2b2926;
 }
 
 .step figcaption span {
@@ -36,7 +60,7 @@
     width: 26px;
     height: 26px;
     background-color: var(--red);
-    color: #fff;
+    color: #1b0407;
 }
 
 .zoom {
