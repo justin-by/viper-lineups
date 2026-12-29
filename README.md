@@ -12,7 +12,7 @@ Upon selecting a map, the user is brought to a page where lineups associated wit
 
 <br>
 
-![Viper Lineups Page](https://github.com/justin-by/viper-lineups/blob/14373fe08c6c36d570291f009cf833e6b60e2b99/src/images/viper.gif)
+![A tour of Viper Lineups: the home page, the abilities and the Bind lineups](docs/viper-lineups.gif)
 
 <br>
 
