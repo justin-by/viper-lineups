@@ -22,7 +22,7 @@ The site adjusts to any screen from phones to large monitors. On a phone, the ma
 
 The home page shows a clip of each of Viper's abilities, and a clip only plays while it is on screen. Titles, cards and images slide in on scroll, using small components written for this site (`slidetext`, `reveal` and `particles` in `src/components`).
 
-The Animations switch in the menu turns motion on or off and remembers the choice. It starts off for anyone whose device is set to reduce motion.
+The gas behind Viper is a small WebGL shader in `src/components/gas.tsx`. It stops drawing while it is off screen.
 
 Lineups are stored in `src/data/maps.ts`. Adding a map there also adds its page, menu link and home page card.
 

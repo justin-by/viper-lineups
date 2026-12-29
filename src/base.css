@@ -164,16 +164,3 @@ button {
     from { transform: translateX(0); }
     to { transform: translateX(101%); }
 }
-
-/* Motion is off when the device asks for less of it, unless the switch in the menu says otherwise */
-[data-motion='off'] { scroll-behavior: auto; }
-
-[data-motion='off'] *,
-[data-motion='off'] *::before,
-[data-motion='off'] *::after {
-    animation-duration: .01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    transition-delay: 0s !important;
-}

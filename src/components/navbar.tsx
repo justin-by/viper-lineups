@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import maps from '../data/maps';
-import { useMotionSwitch } from './usemotion';
 import logo from '../images/logo.png';
 
 import './navbar.css'
@@ -10,7 +9,6 @@ const NavBar: React.FunctionComponent<{}> = () => {
     const { pathname } = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
     const [mapsOpen, setMapsOpen] = useState(false);
-    const [motionOn, toggleMotion] = useMotionSwitch();
     const progress = useRef<HTMLSpanElement>(null);
 
     // Close everything after moving to another page
@@ -80,9 +78,6 @@ const NavBar: React.FunctionComponent<{}> = () => {
                     </ul>
                 </div>
                 <NavLink to='/about' className='nav-link' activeClassName='is-active'>About</NavLink>
-                <button className='nav-motion' role='switch' aria-checked={motionOn} onClick={toggleMotion}>
-                    Animations <span>{motionOn ? 'On' : 'Off'}</span>
-                </button>
             </nav>
             <span className='nav-progress' ref={progress} aria-hidden='true' />
         </header>

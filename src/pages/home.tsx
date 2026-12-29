@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import IPage from '../interfaces/page';
 import AbilityRow, { IAbility } from '../components/abilityrow';
+import Gas from '../components/gas';
 import Particles from '../components/particles';
 import Reveal from '../components/reveal';
 import SlideText from '../components/slidetext';
@@ -91,7 +92,7 @@ const HomePage: React.FunctionComponent<IPage> = () => {
 
                 <div className='hero-portrait'>
                     <div className='hero-outline' aria-hidden='true'><span>VIPER</span><span>VIPER</span></div>
-                    <div className='gas' aria-hidden='true'><span /><span /><span /></div>
+                    <Gas />
                     <img src={viperImg} alt='Viper' width='1694' height='1740' />
                 </div>
             </section>

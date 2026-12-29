@@ -55,7 +55,6 @@ const Particles: React.FunctionComponent<IParticles> = ({ color = '46, 230, 122'
             previous = time;
             if (!onScreen) return;
             context.clearRect(0, 0, width, height);
-            if (document.documentElement.dataset.motion === 'off') return;
             particles.forEach(particle => {
                 particle.y -= particle.speed * seconds;
                 particle.sway += seconds;
