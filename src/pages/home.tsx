@@ -1,162 +1,106 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import IPage from '../interfaces/page';
+import Reveal from '../components/reveal';
+import maps from '../data/maps';
 
-import viperImg from '../images/viper1.png'
+import viperImg from '../images/viper-portrait.webp'
 import snakeBite from '../images/first.png'
 import poisonCloud from '../images/second.png'
 import toxicScreen from '../images/third.png'
 import viperPit from '../images/fourth.png'
 
-import NavBar from './navbar'
-
 import './home.css'
 
+const abilities = [
+    {
+        hotkey: 'C',
+        title: 'SNAKE BITE',
+        image: snakeBite,
+        desc: 'EQUIP a chemical launcher. FIRE to launch a canister that shatters upon hitting the floor, creating a lingering chemical zone that damages and applies Vulnerable.'
+    },
+    {
+        hotkey: 'Q',
+        title: 'POISON CLOUD',
+        image: poisonCloud,
+        desc: 'EQUIP a gas emitter. FIRE to throw the emitter that perpetually remains throughout the round. RE-USE the ability to create a toxic gas cloud at the cost of fuel.'
+    },
+    {
+        hotkey: 'E',
+        title: 'TOXIC SCREEN',
+        image: toxicScreen,
+        desc: 'EQUIP a gas emitter launcher. FIRE to deploy a long line of gas emitters. RE-USE the ability to create a tall wall of toxic gas at the cost of fuel. This ability can be RE-USED more than once.'
+    },
+    {
+        hotkey: 'X',
+        title: "VIPER'S PIT",
+        image: viperPit,
+        desc: 'EQUIP a chemical sprayer. FIRE to spray a chemical cloud in all directions around Viper, creating a large cloud that reduces vision range of players and maximum health of enemies.'
+    },
+];
 
-const HomePage: React.FunctionComponent<IPage> = props => {
-
+const HomePage: React.FunctionComponent<IPage> = () => {
     return (
         <>
-            <NavBar name={'NavBar'} />
+            <section className='hero'>
+                <div className='hero-background-text' aria-hidden='true'>vALORANT</div>
+                <p className='hero-side-title'><span>CONTROLLER</span><span>{'//'}</span><span>SABINE</span></p>
 
-            <div className='home-background'>
-                <div className='home-container'>
-                    <div className='home-background-text'>
-                        vALORANT
+                <div className='hero-content'>
+                    <h1 className='hero-title'><span>VIPER</span></h1>
+                    <div className='hero-card'>
+                        <p>
+                            Viper is a brilliant scientist coming from the United States.
+                            She earned a doctorate in chemistry and used her knowledge to heal others when she was younger.
+                            She is the second member of the VALORANT Protocol, joining along with Brimstone.
+                        </p>
+                        <video src='https://i.imgur.com/LbscBPk.mp4' loop autoPlay muted playsInline />
                     </div>
-
-                    <div className='left-home-box'>
-                        <h1 className='left-home-box-title'>
-                            <span className='side-desc-text'>
-                                CONTROLLER &nbsp;&nbsp; //
-                            </span>
-                            <span className='side-desc-text'>
-                                SABINE
-                            </span>
-                        </h1>
-                    </div>
-                    <div className='middle-home-box'>
-                        <div className='title-hider'>
-                            <h1 className='viper-title-home'>
-                                VIPER
-                            </h1>
-                        </div>
-                        <div className='corner-container'>
-                            <p className='corner-text'>
-                                Viper is a brilliant scientist coming from the United States.
-                                She earned a doctorate in chemistry and used her knowledge to heal others when she was younger.
-                                She is the second member of the VALORANT Protocol, joining along with Brimstone.
-                            </p>
-                            <div className='corner-video-container'>
-                                <video className='corner-video' id='myVideo' src='https://i.imgur.com/LbscBPk.mp4' loop autoPlay muted />
-                            </div>
-                            <div id='corner-triangle'></div>
-                            <div className='abilities-container'>
-
-                                <div className='ability-box'>
-                                    <div className='ability-pic-container'>
-                                        <img src={snakeBite} alt='snake bite ability' className='ability-pic' />
-                                    </div>
-                                    <div className='wrapper'>
-                                        <div className='ability-header'>
-                                            <span className='ability-hotkey'>
-                                                C
-                                            </span>
-                                            <span className='ability-title'>
-                                                SNAKE BITE
-                                            </span>
-                                        </div>
-                                        <p className='ability-desc'>
-                                            EQUIP a chemical launcher. FIRE to launch a canister that shatters upon hitting the floor,
-                                            creating a lingering chemical zone that damages and applies Vulnerable.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className='ability-box'>
-                                    <div className='ability-pic-container'>
-                                        <img src={poisonCloud} alt='poison cloud ability' className='ability-pic' />
-                                    </div>
-                                    <div className='wrapper'>
-                                        <div className='ability-header'>
-                                            <span className='ability-hotkey'>
-                                                Q
-                                            </span>
-                                            <span className='ability-title'>
-                                                POISON CLOUD
-                                            </span>
-                                        </div>
-                                        <p className='ability-desc'>
-                                            EQUIP a gas emitter. FIRE to throw the emitter that perpetually remains throughout the round.
-                                            RE-USE the ability to create a toxic gas cloud at the cost of fuel.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className='ability-box'>
-                                    <div className='ability-pic-container'>
-                                        <img src={toxicScreen} alt='toxic screen ability' className='ability-pic' id='toxic-screen-pic' />
-                                    </div>
-                                    <div className='wrapper'>
-                                        <div className='ability-header'>
-                                            <span className='ability-hotkey'>
-                                                E
-                                            </span>
-                                            <span className='ability-title'>
-                                                TOXIC SCREEN
-                                            </span>
-                                        </div>
-                                        <p className='ability-desc'>
-                                            EQUIP a gas emitter launcher. FIRE to deploy a long line of gas emitters.
-                                            RE-USE the ability to create a tall wall of toxic gas at the cost of fuel.
-                                            This ability can be RE-USED more than once.
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <div className='ability-box'>
-                                    <div className='ability-pic-container'>
-                                        <img src={viperPit} alt='viper pit ability' className='ability-pic' />
-                                    </div>
-                                    <div className='wrapper'>
-                                        <div className='ability-header'>
-                                            <span className='ability-hotkey'>
-                                                X
-                                            </span>
-                                            <span className='ability-title'>
-                                                VIPER'S PIT
-                                            </span>
-                                        </div>
-                                        <p className='ability-desc'>
-                                            EQUIP a chemical sprayer. FIRE to spray a chemical cloud in all directions around Viper, creating a
-                                            large cloud that reduces vision range of players and maximum health of enemies.
-                                        </p>
-                                    </div>
-                                </div>
-
-
-
-                            </div>
-                        </div>
-
-                    
-                    </div>
-                    <div className='middle-left-home-box'>
-                        <img className='viper-image' alt='viper' src={viperImg}></img>
-
-                    </div>
-                    <div className='right-home-box'>
-                        <div className='side-viper-text'>
-                            VIPER
-                        </div>
-                        <div className='flip-side-viper-text'>
-                            VIPER
-                        </div>
-                    </div>
+                    <a className='hero-button' href='#maps'><span>View lineups</span></a>
                 </div>
-            </div>
-        </>
 
+                <div className='hero-portrait'>
+                    <div className='gas' aria-hidden='true'><span /><span /><span /></div>
+                    <img src={viperImg} alt='Viper' width='847' height='870' />
+                </div>
+            </section>
+
+            <section className='abilities'>
+                <Reveal><h2 className='section-title'>Abilities</h2></Reveal>
+                <div className='abilities-grid'>
+                    {abilities.map((ability, index) => (
+                        <Reveal key={ability.hotkey} delay={index * 90}>
+                            <article className='ability'>
+                                <div className='ability-image'><img src={ability.image} alt='' /></div>
+                                <div className='ability-text'>
+                                    <h3><kbd>{ability.hotkey}</kbd>{ability.title}</h3>
+                                    <p>{ability.desc}</p>
+                                </div>
+                            </article>
+                        </Reveal>
+                    ))}
+                </div>
+            </section>
+
+            <section className='maps' id='maps'>
+                <Reveal><h2 className='section-title'>Choose a map</h2></Reveal>
+                <div className='maps-grid'>
+                    {maps.map((map, index) => (
+                        <Reveal key={map.path} delay={(index % 4) * 70}>
+                            <Link to={map.path} className='map-card'>
+                                <span className='map-card-image' style={{ backgroundImage: `url(${map.mapImage})` }} />
+                                <span className='map-card-text'>
+                                    <span className='map-card-name'>{map.map}</span>
+                                    <span className='map-card-region'>{map.region}</span>
+                                    <span className='map-card-count'>{map.lineups.length} lineups</span>
+                                </span>
+                            </Link>
+                        </Reveal>
+                    ))}
+                </div>
+            </section>
+        </>
     );
-}
+};
 
 export default HomePage;

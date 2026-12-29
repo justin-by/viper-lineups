@@ -1,129 +1,45 @@
-.about-page-background {
-    display: flex;
-    box-sizing: border-box;
-    overflow: visible;
-    flex-grow: 1;
-    height: calc(100vh - 80px);
-    background-image: url('https://i.imgur.com/NeurwkB.png');
-    background-size: cover;
-    background-repeat: no-repeat;
+.about {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - var(--nav-height));
+    padding: 48px var(--gutter);
+    background: var(--navy) url('https://i.imgur.com/NeurwkB.png') 50% / cover no-repeat;
 }
 
 .about-container {
-
-    margin: auto;
-    margin-top: 10%;
-    width: 20%;
+    display: grid;
+    gap: 40px;
+    max-width: 620px;
+    padding: clamp(24px, 5vw, 48px);
+    background-color: rgba(15, 25, 35, .88);
+    clip-path: var(--cut);
+    color: #dadada;
+    line-height: 1.7;
+    text-align: center;
 }
 
-.about-message {
-    margin-bottom: 20px;
+.about-container section { animation: rise-in .7s ease-out backwards; }
+.about-container section + section { animation-delay: .2s; }
+
+.about h1,
+.about h2 {
+    margin-bottom: 14px;
+    color: #fff;
+    font-family: GoodTimes, sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
 }
 
-.about-title {
-    margin-bottom: 2%;
-    display: flex;
-    font-family: GoodTimes;
-    color: rgb(223, 223, 223);
-    font-size: 2rem;
-    justify-content: center;
-
-    animation: fade-in 4s;
+.about p + p {
+    margin-top: 12px;
 }
 
-.about-message-text {
-    display: flex;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color:#dadada;
-    justify-content: center;
-
-    animation: fade-in-move-down 1.5s;
+.about a {
+    border-bottom: 1px solid var(--red);
+    color: #ff6b77;
+    transition: background-color .2s, color .2s;
 }
 
-.thank-message {
-    margin-bottom: 2%;
+.about a:hover {
+    background-color: var(--red);
+    color: #fff;
 }
-
-.about-credits-text {
-    display: flex;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color:#dadada;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    animation: fade-in 4s;
-}
-
-.about-credit-link {
-    text-decoration: none;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    color:#ff4655;
-}
-
-.about-icon-links {
-    display: flex;
-    width: 100%;
-    height: 100px;
-    justify-content: space-around;
-    margin-bottom: 15%;
-    opacity: 0;
-    animation: fade-in-move-down 2s;
-    animation-delay: 1s;
-    animation-fill-mode: forwards;
-}
-
-.about-link {
-    margin-top: 170%;
-    color: #ffffff;
-    font-size: 2.3rem;
-    transition: .5s;
-}
-
-.about-link:hover {
-    color: rgb(255, 185, 185);
-    cursor: pointer;
-}
-
-@keyframes fade-in-move-down {
-    0% {
-      opacity: 0;
-      transform: translateY(-3rem);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-
-
-  @media only screen and (min-width: 2560px) { 
-      .about-title {
-          font-size: 4.5rem;
-      }
-
-      .about-message-text {
-          font-size: 1.5rem;
-      }
-
-      .about-credits-text {
-          font-size: 1.5rem;
-      }
-
-      .about-link {
-        font-size: 3.2rem;
-      }
-
-      .about-icon-links {
-          margin-bottom: 20%;
-      }
-  }

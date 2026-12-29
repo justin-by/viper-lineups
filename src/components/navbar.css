@@ -1,0 +1,193 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    padding: 0 var(--gutter);
+    background-color: var(--bar);
+}
+
+.nav-logo {
+    display: flex;
+    padding-right: 28px;
+    border-right: 1px solid #575757;
+    transition: transform .25s;
+}
+
+.nav-logo:hover {
+    transform: scale(1.06);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    margin-left: 12px;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    padding: 0 20px;
+    font-family: GoodTimes, sans-serif;
+    font-size: .85rem;
+    transition: color .25s;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+    height: 2px;
+    background-color: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .3s;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--red);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+.nav-maps {
+    position: relative;
+}
+
+.nav-maps-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: var(--navy);
+    border-top: 2px solid var(--red);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .2s, transform .2s, visibility .2s;
+}
+
+.nav-maps-list.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.nav-maps-list a {
+    display: block;
+    padding: 13px 20px;
+    font-family: GoodTimes, sans-serif;
+    font-size: .8rem;
+    transition: background-color .2s, padding-left .2s;
+}
+
+.nav-maps-list a:hover,
+.nav-maps-list a.is-active {
+    background-color: var(--red);
+    padding-left: 28px;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    :root {
+        --nav-height: 60px;
+    }
+
+    .nav-logo {
+        border: 0;
+    }
+
+    .nav-logo img {
+        width: 40px;
+    }
+
+    .nav-toggle {
+        display: grid;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        margin-right: -8px;
+        padding: 12px 8px;
+    }
+
+    .nav-toggle span {
+        height: 2px;
+        background-color: #fff;
+        transition: transform .3s, opacity .2s;
+    }
+
+    .nav-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        display: block;
+        height: calc(100vh - var(--nav-height));
+        margin: 0;
+        padding: 12px var(--gutter) 40px;
+        background-color: var(--navy);
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity .25s, transform .25s, visibility .25s;
+    }
+
+    .nav-links.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-link {
+        width: 100%;
+        height: 56px;
+        padding: 0;
+        font-size: 1rem;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    /* On phones the map list is always open inside the menu */
+    .nav-maps-list {
+        position: static;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: inherit;
+        transform: none;
+    }
+
+    .nav-maps-list a {
+        padding: 14px 16px;
+        border-left: 1px solid #575757;
+        font-size: .95rem;
+    }
+
+    .nav-links.is-open .nav-maps-list li {
+        animation: rise-in .35s ease-out backwards;
+        animation-delay: calc(var(--order) * 40ms);
+    }
+}

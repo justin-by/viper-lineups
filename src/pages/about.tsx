@@ -1,54 +1,35 @@
 import React from 'react';
-import NavBar from './navbar';
 import IPage from '../interfaces/page';
 
 import './about.css'
 
-
-const AboutPage: React.FunctionComponent<IPage> = props => {
-
-
-
+const AboutPage: React.FunctionComponent<IPage> = () => {
     return (
-        <>
-            <NavBar name={'NavBar'} />
-            <div className='about-page-background'>
-                <div className='about-container'>
-                    <div className='about-message'>
-                        <h2 className='about-title'>Message</h2>
-                        <p className='about-message-text thank-message'>Thank you for visiting my web page!</p>
-                        <p className='about-message-text'>I've had an amazing time developing this website and I'm happy to be able to share it. I personally play a lot of Valorant and have always wanted to include Valorant in 
-                        one of my projects. At the moment this website only features Viper's post plants for default spots but I plan on adding additional lineups in the future. </p>
-                    </div>
-                    
-                    {/* <div className='about-icon-links'>
-                        <a href='https://github.com/justin-by' target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-github about-link"></i>
-                        </a>
+        <div className='about'>
+            <div className='about-container'>
+                <section>
+                    <h1>Message</h1>
+                    <p>Thank you for visiting my web page!</p>
+                    <p>
+                        I've had an amazing time developing this website and I'm happy to be able to share it.
+                        I personally play a lot of Valorant and have always wanted to include Valorant in one of my projects.
+                        At the moment this website only features Viper's post plants for default spots but I plan on adding
+                        additional lineups in the future.
+                    </p>
+                </section>
 
-                        <a href='https://www.linkedin.com/in/j-sung/' target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-linkedin-in about-link"></i>
-                        </a>
-
-                        <a href='https://angel.co/u/justin-by' target="_blank" rel="noopener noreferrer">
-                            <i className="fab fa-angellist about-link"></i>
-                        </a>
-                    </div> */}
-
-                    <div className='about-credits'>
-                        <h2 className='about-title'>
-                            Credits
-                        </h2>
-
-                        <p className='about-credits-text'>Design inspired by&nbsp;<a className='about-credit-link' href='https://brandonjoe.com/' target="_blank" rel="noopener noreferrer">Brandon Joe</a>&nbsp;and&nbsp;
-                            <a className='about-credit-link' href='https://playvalorant.com/en-us/' target="_blank" rel="noopener noreferrer">Valorant's official website</a></p>
-                        <p className='about-credits-text'>Images used from&nbsp; <a className='about-credit-link' href='https://dribbble.com/UnEpicKid' target="_blank" rel="noopener noreferrer">Dmitry Kiiashko</a>&nbsp;and&nbsp;
-                            <a className='about-credit-link' href='https://valorant.fandom.com/wiki/VALORANT_Wiki' target="_blank" rel="noopener noreferrer">Valorant's Wiki page</a></p>
-                    </div>
-                </div>
+                <section>
+                    <h2>Credits</h2>
+                    <p>
+                        Design inspired by <a href='https://brandonjoe.com/' target='_blank' rel='noopener noreferrer'>Brandon Joe</a> and <a href='https://playvalorant.com/en-us/' target='_blank' rel='noopener noreferrer'>Valorant's official website</a>
+                    </p>
+                    <p>
+                        Images used from <a href='https://dribbble.com/UnEpicKid' target='_blank' rel='noopener noreferrer'>Dmitry Kiiashko</a> and <a href='https://valorant.fandom.com/wiki/VALORANT_Wiki' target='_blank' rel='noopener noreferrer'>Valorant's Wiki page</a>
+                    </p>
+                </section>
             </div>
-        </>
+        </div>
     );
-}
+};
 
-export default (AboutPage);
+export default AboutPage;

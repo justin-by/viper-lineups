@@ -1,6 +1,6 @@
 # Viper Lineups
 
-Live Site: http://www.viperpostplants.com/
+Live Site: https://viper-lineups.onrender.com
 
 Viper Lineups is a web application that presents tested and effective lineups for anyone to use. This website features lineups for all the current maps in the game Valorant, displaying both videos and reference images to make the process of learning a lineup extremely quick. 
 
@@ -13,6 +13,25 @@ Upon selecting a map, the user is brought to a page where lineups associated wit
 <br>
 
 ![Viper Lineups Page](https://github.com/justin-by/viper-lineups/blob/14373fe08c6c36d570291f009cf833e6b60e2b99/src/images/viper.gif)
+
+<br>
+
+## Layout and Animation
+
+The site adjusts to any screen from phones to large monitors. On a phone, the maps move into a menu, the lineup list becomes a row that scrolls sideways, and tapping a reference image opens it full screen. Animations are turned off for anyone whose device is set to reduce motion.
+
+Lineups are stored in `src/data/maps.ts`. Adding a map there also adds its page, menu link and home page card.
+
+<br>
+
+## Running it Locally
+
+This project needs Node 16.
+
+```bash
+npm install --legacy-peer-deps
+npm start
+```
 
 <br>
 
